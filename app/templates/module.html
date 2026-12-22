@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ module.name }} · {{ app_name }}{% endblock %}
+
+{% block content %}
+<a class="backlink" href="{{ url_for('pages.index') }}">← 返回查询模块列表</a>
+
+<header class="module-head">
+  <span class="module-icon-lg">{{ module.icon }}</span>
+  <div class="module-head-text">
+    <h1>{{ module.name }}</h1>
+    <p class="module-tagline">{{ module.tagline }}</p>
+    <p class="module-desc">{{ module.description }}</p>
+  </div>
+</header>
+
+{% set endpoint = url_for('api.module_query', module_id=module.id) %}
+{% set initial_query = module.template %}
+{% set placeholder = module.template %}
+{% set examples = module.examples %}
+{% include "_console.html" %}
+
+<section class="module-other">
+  <h2>换个模块</h2>
+  <div class="other-list">
+    {% for item in nav_modules if item.id != module.id %}
+    <a class="other-link" href="{{ url_for('pages.module_page', module_id=item.id) }}">
+      <span>{{ item.icon }}</span>{{ item.name }}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

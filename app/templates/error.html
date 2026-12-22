@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div class="error-code">{{ code }}</div>
+  <p class="error-message">{{ message }}</p>
+  <a class="btn btn-primary" href="{{ url_for('pages.index') }}">返回首页</a>
+</section>
+{% endblock %}

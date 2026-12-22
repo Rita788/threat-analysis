@@ -1,0 +1,129 @@
+[
+  {
+    "id": "INC-2026-0012",
+    "title": "OA 系统 oa-web 异常外联 C2",
+    "severity": "high",
+    "status": "处置中",
+    "discovered_at": "2026-12-18 09:12",
+    "updated_at": "2026-12-22 10:03",
+    "owner": "安全运营中心 值班组",
+    "assets": ["oa-web"],
+    "related_iocs": ["45.83.12.77", "oa-qihoo-cdn.top"],
+    "summary": "oa-web 进程 tomcat 持续向 45.83.12.77:8443 与 oa-qihoo-cdn.top 发起 HTTPS 外联，内存检出冰蝎变种内存马。已封禁外联并保留现场，待完成清理与加固。",
+    "timeline": [
+      {"time": "2026-12-18 09:12", "event": "EDR 检测到 tomcat 进程异常外联并生成告警"},
+      {"time": "2026-12-18 09:40", "event": "情报告警确认 45.83.12.77 为 Mirai 变种 C2"},
+      {"time": "2026-12-18 11:05", "event": "内存检出 Behinder 内存马样本"},
+      {"time": "2026-12-19 16:20", "event": "出口防火墙封禁目标域与 IP"},
+      {"time": "2026-12-22 10:03", "event": "加固 Log4j2 版本，等待业务方确认后重启"}
+    ]
+  },
+  {
+    "id": "INC-2026-0013",
+    "title": "VPN 账号暴力破解",
+    "severity": "medium",
+    "status": "已闭环",
+    "discovered_at": "2026-12-14 21:37",
+    "updated_at": "2026-12-16 09:15",
+    "owner": "安全运营中心 张磊",
+    "assets": ["vpn-gw"],
+    "related_iocs": ["103.94.185.12"],
+    "summary": "103.94.185.12 对 VPN 门户外网口实施口令爆破，命中 1 个弱口令账号，已强制改密并封禁来源。",
+    "timeline": [
+      {"time": "2026-12-14 21:37", "event": "VPN 网关告警：单 IP 1 小时内登录失败 860 次"},
+      {"time": "2026-12-15 09:20", "event": "确认 1 个账号被成功登录，账号立即禁用"},
+      {"time": "2026-12-15 10:00", "event": "出口封禁 103.94.185.12，开启登录失败锁定策略"},
+      {"time": "2026-12-16 09:15", "event": "账号重置口令并复核登录日志，事件闭环"}
+    ]
+  },
+  {
+    "id": "INC-2026-0014",
+    "title": "钓鱼邮件投递仿冒登录页",
+    "severity": "high",
+    "status": "处置中",
+    "discovered_at": "2026-12-21 08:55",
+    "updated_at": "2026-12-22 14:10",
+    "owner": "安全运营中心 值班组",
+    "assets": ["mail-srv"],
+    "related_iocs": ["login-verify-cn.cc", "185.220.101.45"],
+    "summary": "邮箱收到仿冒统一身份认证的钓鱼邮件，正文链接指向 login-verify-cn.cc，已有 3 名员工点击并提交了凭据，需强制改密。",
+    "timeline": [
+      {"time": "2026-12-21 08:55", "event": "邮件网关拦截告警，主题为「账号异地登录提醒」"},
+      {"time": "2026-12-21 09:30", "event": "情报确认 login-verify-cn.cc 为钓鱼页面"},
+      {"time": "2026-12-21 10:12", "event": "定位 3 名点击并提交凭据的员工"},
+      {"time": "2026-12-22 14:10", "event": "已完成强制改密，等待钓鱼域名封禁同步"}
+    ]
+  },
+  {
+    "id": "INC-2026-0015",
+    "title": "内网横向移动探测",
+    "severity": "high",
+    "status": "已闭环",
+    "discovered_at": "2026-12-17 03:20",
+    "updated_at": "2026-12-18 17:45",
+    "owner": "安全运营中心 张磊",
+    "assets": ["file-srv", "dc-01"],
+    "related_iocs": ["91.219.236.19"],
+    "summary": "主机 file-srv 出现对 10.20.30.0/24 段的 SMB 与 RDP 批量探测，溯源为 Cobalt Strike 会话横向行为。",
+    "timeline": [
+      {"time": "2026-12-17 03:20", "event": "内网 IDS 告警：file-srv 对同段 214 个地址发起 445 探测"},
+      {"time": "2026-12-17 04:05", "event": "file-srv 检出 Cobalt Strike Beacon 会话"},
+      {"time": "2026-12-17 06:30", "event": "隔离 file-srv 主机并阻断 91.219.236.19"},
+      {"time": "2026-12-18 17:45", "event": "重装主机、重置域账号口令，事件闭环"}
+    ]
+  },
+  {
+    "id": "INC-2026-0016",
+    "title": "恶意文件落地更新目录",
+    "severity": "medium",
+    "status": "已闭环",
+    "discovered_at": "2026-12-19 13:48",
+    "updated_at": "2026-12-20 11:22",
+    "owner": "安全运营中心 王晓",
+    "assets": ["web-portal"],
+    "related_iocs": ["5f4dcc3b5aa765d61d8327deb882cf99", "evil-update.xyz", "https://evil-update.xyz/payload/agent.bin"],
+    "summary": "web-portal 更新目录落地下载器样本，源自伪造的「浏览器更新」提示，已删除样本并加固目录权限。",
+    "timeline": [
+      {"time": "2026-12-19 13:48", "event": "EDR 拦截 web-portal 上可疑进程创建计划任务"},
+      {"time": "2026-12-19 14:10", "event": "提取样本，MD5 命中下载器情报"},
+      {"time": "2026-12-19 15:00", "event": "下载源 evil-update.xyz 在出口侧封禁"},
+      {"time": "2026-12-20 11:22", "event": "清理样本与计划任务，事件闭环"}
+    ]
+  },
+  {
+    "id": "INC-2026-0017",
+    "title": "Webshell 可疑上传",
+    "severity": "high",
+    "status": "处置中",
+    "discovered_at": "2026-12-21 16:05",
+    "updated_at": "2026-12-22 15:12",
+    "owner": "安全运营中心 值班组",
+    "assets": ["oa-web"],
+    "related_iocs": ["9f1c2c8f6e9b3d4a7c5e1f2b8d6a3c4e5f7a9b1c3d5e7f9a1b3c5d7e9f1a3b5c"],
+    "summary": "oa-web 上传接口被提交伪装为图片的 JSP 文件，落盘后未成功解析但已确认可执行，正在排查上传入口是否已被利用。",
+    "timeline": [
+      {"time": "2026-12-21 16:05", "event": "WAF 告警：上传接口 POST 内容包含 JSP 特征"},
+      {"time": "2026-12-21 16:30", "event": "确认文件落地于 upload 目录，权限可执行"},
+      {"time": "2026-12-22 09:00", "event": "提取样本，命中冰蝎变种内存马情报"},
+      {"time": "2026-12-22 15:12", "event": "临时禁用上传接口，等待业务方修复再开启"}
+    ]
+  },
+  {
+    "id": "INC-2026-0018",
+    "title": "挖矿木马资源占用",
+    "severity": "low",
+    "status": "已闭环",
+    "discovered_at": "2026-12-15 11:02",
+    "updated_at": "2026-12-16 15:30",
+    "owner": "安全运营中心 王晓",
+    "assets": ["mail-srv"],
+    "related_iocs": ["2a1b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b"],
+    "summary": "mail-srv CPU 持续 98%，定位为 XMRig 变种挖矿程序，清理后未复现。",
+    "timeline": [
+      {"time": "2026-12-15 11:02", "event": "监控告警：mail-srv CPU 使用率长时间 98%"},
+      {"time": "2026-12-15 12:15", "event": "定位可疑进程 xmrig.exe，SHA1 命中国内情报"},
+      {"time": "2026-12-15 14:00", "event": "终止进程并删除持久化脚本"},
+      {"time": "2026-12-16 15:30", "event": "连续 24 小时无复现，事件闭环"}
+    ]
+  }
+]

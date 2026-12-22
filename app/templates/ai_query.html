@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}AI 智能查询 · {{ app_name }}{% endblock %}
+
+{% block content %}
+<a class="backlink" href="{{ url_for('pages.index') }}">← 返回查询模块列表</a>
+
+<header class="module-head">
+  <span class="module-icon-lg">🤖</span>
+  <div class="module-head-text">
+    <h1>AI 智能查询</h1>
+    <p class="module-tagline">一句话描述你要查什么，平台自动判断用哪个模块</p>
+    <p class="module-desc">
+      这里不需要先选模块。把你要查的内容写成一句人话，
+      例如「查询 IP 45.83.12.77 的威胁情报」，平台会先解析出意图与实体，再自动落到对应模块执行。
+    </p>
+  </div>
+</header>
+
+{% set endpoint = url_for('api.ai_query') %}
+{% set initial_query = "查询 IP 45.83.12.77 的威胁情报" %}
+{% set placeholder = "例如：检索 host 为 oa-web 且 severity 为 high 的日志" %}
+{% set examples = [
+  "查询 IP 45.83.12.77 的威胁情报",
+  "查询主机 oa-web 的资产信息",
+  "检索 host 为 oa-web 且 severity 为 high 的日志",
+  "查询漏洞 CVE-2021-44228 的详情",
+  "查询与 IP 45.83.12.77 相关的安全事件",
+  "追踪 IP 45.83.12.77 的攻击链",
+  "生成 IP 45.83.12.77 的研判报告",
+  "查询所有高风险未闭环的事件"
+] %}
+{% include "_console.html" %}
+
+<section class="notice">
+  <h2>AI 智能查询能理解什么</h2>
+  <ul>
+    <li><strong>实体</strong>：IP、域名、URL、文件哈希（MD5/SHA1/SHA256）、CVE 编号、事件编号、主机名、端口；</li>
+    <li><strong>条件</strong>：严重级别（高危/中危/低危）、处置状态（处置中/已闭环）、时间窗口（最近 24 小时 / 7 天）；</li>
+    <li><strong>意图</strong>：情报查询、资产查询、日志检索、漏洞查询、事件查询、攻击链分析、研判报告。</li>
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ app_name }} · 查询模块{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-badge">全局查询已升级为 AI 智能查询</div>
+  <h1 class="hero-title">选择查询模块，改一下查询内容就能查</h1>
+  <p class="hero-desc">
+    先点下面的查询模块进入对应页面，查询框里已经填好了这个模块的查询模板，
+    你只要把里面的目标改掉（换成自己的 IP、域名、哈希或主机名），点「开始查询」即可。
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ url_for('pages.ai_query_page') }}">直接进入 AI 智能查询</a>
+    <a class="btn btn-ghost" href="#modules">先看看有哪些查询模块</a>
+  </div>
+  <ul class="hero-stats">
+    <li><strong>{{ stats.ioc }}</strong><span>情报条目</span></li>
+    <li><strong>{{ stats.asset }}</strong><span>纳管资产</span></li>
+    <li><strong>{{ stats.log }}</strong><span>安全日志</span></li>
+    <li><strong>{{ stats.vuln }}</strong><span>漏洞条目</span></li>
+    <li><strong>{{ stats.incident }}</strong><span>安全事件</span></li>
+  </ul>
+</section>
+
+<section id="modules" class="modules">
+  <div class="section-head">
+    <h2>查询模块</h2>
+    <p>点击任意一个模块，进入该模块的查询页面。</p>
+  </div>
+
+  <div class="module-grid">
+    {% for module in modules %}
+    <a class="module-card" href="{{ url_for('pages.module_page', module_id=module.id) }}">
+      <div class="module-card-top">
+        <span class="module-icon">{{ module.icon }}</span>
+        <span class="module-name">{{ module.name }}</span>
+      </div>
+      <p class="module-tagline">{{ module.tagline }}</p>
+      <code class="module-template">{{ module.template }}</code>
+      <span class="module-go">进入模块 →</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="notice">
+  <h2>使用说明</h2>
+  <ol>
+    <li>在模块列表里点击你想要的查询模块；</li>
+    <li>进入模块页后，查询框里已经预填了该模块的查询模板；</li>
+    <li>把模板里的目标换成你要查的 IP / 域名 / 哈希 / 主机名，直接改内容即可；</li>
+    <li>点「开始查询」，页面会先展示 AI 对这句话的解析过程，再给出查询结果。</li>
+  </ol>
+  <p class="notice-tip">
+    不确定该用哪个模块？直接去
+    <a href="{{ url_for('pages.ai_query_page') }}">AI 智能查询</a>，
+    用一句话描述你要查什么，平台会自动判断该用哪个模块。
+  </p>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{# 查询控制台：查询框 + 示例 + 结果区。模块页与 AI 智能查询页共用 #}
+<section class="console" id="console"
+         data-endpoint="{{ endpoint }}"
+         data-module="{{ module.id if module else '' }}">
+  <label class="console-label" for="query-input">
+    查询内容
+    <span class="console-label-hint">直接修改下面的内容，再去点「开始查询」</span>
+  </label>
+  <textarea id="query-input" class="console-input" rows="2" spellcheck="false"
+            placeholder="{{ placeholder }}">{{ initial_query }}</textarea>
+
+  <div class="console-actions">
+    <button id="run-query" class="btn btn-primary" type="button">开始查询</button>
+    <span class="console-hint">快捷键 Ctrl + Enter</span>
+  </div>
+
+  {% if examples %}
+  <div class="examples">
+    <span class="examples-title">点击示例可一键替换查询内容：</span>
+    <div class="examples-list">
+      {% for example in examples %}
+      <button type="button" class="chip js-example" data-query="{{ example }}">{{ example }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<section id="result" class="result" hidden></section>
