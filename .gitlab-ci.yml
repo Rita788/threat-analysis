@@ -1,0 +1,19 @@
+# 威胁分析工作平台 —— GitLab CI
+# 与 .github/workflows/ci.yml 等价：语法检查 + 全量测试。
+# 按实际使用的托管平台保留一份即可。
+
+stages:
+  - test
+
+variables:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+test:
+  stage: test
+  image: python:3.12-slim
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install -r requirements.txt
+  script:
+    - python -m compileall -q app tests tools run.py
+    - python -m unittest discover -s tests -t . -v
